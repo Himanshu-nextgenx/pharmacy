@@ -400,6 +400,74 @@ body:has(dialog[open], nav.opened) {
 #categories {
   overflow: hidden;
 }
+.track p {
+  max-width: 34ch;
+  margin: 0 0 16px;
+  color: #354d44;
+  font-size: clamp(14px, 1.2vw, 17px);
+}
+#categories[data-slides] {
+  overflow: visible;
+  scroll-margin-top: -86px;
+}
+#categories[data-slides]::after {
+  content: "";
+  display: block;
+  height: 270vh;
+  height: 270svh;
+}
+[data-slides] .categoryViewport {
+  position: sticky;
+  top: 0;
+  overflow: clip;
+}
+[data-slides] .track {
+  display: flex;
+  transform: translate3d(var(--slide, 0%), 0, 0);
+}
+[data-slides] .track article {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-width: 0;
+  align-content: center;
+  padding: 68px 6% 76px;
+  gap: 22px;
+}
+[data-slides] .track small {
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+[data-slides] .track h2 {
+  margin: 10px 0;
+  font-size: min(9vw, 46px);
+}
+[data-slides] .track article figure {
+  max-width: min(100%, 40svh);
+}
+@media (max-height: 660px) {
+  [data-slides] .track article figure {
+    max-width: min(100%, 36svh);
+  }
+  [data-slides] .track article {
+    gap: 12px;
+  }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  [data-slides] .track article {
+    grid-template-columns: 55% 1fr;
+    padding: 50px 5% 60px;
+  }
+  [data-slides] .track h2 {
+    font-size: 26px;
+  }
+  [data-slides] .track article figure {
+    max-width: min(100%, 58svh);
+  }
+  [data-slides] .track p {
+    margin-bottom: 4px;
+  }
+}
 .track article {
   flex: 0 0 100%;
   height: clamp(510px, 78svh, 800px);

@@ -1,4 +1,5 @@
 import { CareNetwork } from "@/components/CareNetwork";
+import { CategoryScroll } from "@/components/CategoryScroll";
 import { MagneticLink } from "@/components/Interactions";
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, ArrowRight } from "lucide-react";
@@ -135,7 +136,7 @@ export default async function Home({ params }: { params: Params }) {
         <Ribbon l={l} />
         <CareNetwork l={l} />
         <section id="categories" aria-label={t("Categories", "श्रेणियाँ")}>
-          <div className="track">
+          <CategoryScroll>
             {p.categories.map(({ id, name, image }) => (
               <article key={id} className="split">
                 <div>
@@ -144,6 +145,13 @@ export default async function Home({ params }: { params: Params }) {
                     / 06
                   </small>
                   <h2>{name[l]}</h2>
+                  <p>
+                    {p.catalogue
+                      .filter((item) => item.category === id)
+                      .slice(0, 3)
+                      .map((item) => item.name[l])
+                      .join(" · ")}
+                  </p>
                   <MagneticLink
                     className="line"
                     href={"?category=" + id + "#catalogue"}
@@ -155,7 +163,7 @@ export default async function Home({ params }: { params: Params }) {
                 <figure>{pic(image)}</figure>
               </article>
             ))}
-          </div>
+          </CategoryScroll>
         </section>
         <Prescription l={l} />
 

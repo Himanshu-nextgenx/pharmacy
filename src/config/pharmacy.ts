@@ -45,7 +45,7 @@ export const pharmacy = {
   location: words("Lucknow, Uttar Pradesh", "लखनऊ, उत्तर प्रदेश"),
   address: words("", ""),
   hours: words("", ""),
-  phone: "",
+  phone: "9876543210",
   whatsapp: "",
   mapsUrl: "",
   mapEmbed: "",

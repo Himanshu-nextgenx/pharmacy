@@ -152,12 +152,21 @@ export default function Prescription({ l }: { l: Locale }) {
               <>
                 <label>
                   {t("Name", "नाम")}
-                  <input {...register("name")} autoComplete="off" />
+                  <input
+                    {...register("name")}
+                    placeholder={t("Rahul Sharma", "राहुल शर्मा")}
+                    autoComplete="off"
+                  />
                   {errors.name?.message}
                 </label>
                 <label>
                   {t("Mobile number", "मोबाइल नंबर")}
-                  <input type="tel" {...register("phone")} autoComplete="off" />
+                  <input
+                    type="tel"
+                    {...register("phone")}
+                    placeholder="9876543210"
+                    autoComplete="off"
+                  />
                   {errors.phone?.message}
                 </label>
                 <label
@@ -235,7 +244,15 @@ export default function Prescription({ l }: { l: Locale }) {
                 <span role="alert">{errors.file?.message}</span>
                 <label>
                   {t("Message (optional)", "संदेश (वैकल्पिक)")}
-                  <textarea rows={2} maxLength={500} {...register("message")} />
+                  <textarea
+                    rows={2}
+                    maxLength={500}
+                    placeholder={t(
+                      "Can I pick up these medicines today?",
+                      "क्या मैं आज ये दवाइयाँ ले सकता हूँ?",
+                    )}
+                    {...register("message")}
+                  />
                 </label>
                 <MagneticButton
                   disabled={!ready || progress !== null || failed}

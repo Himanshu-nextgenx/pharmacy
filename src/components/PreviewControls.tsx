@@ -284,6 +284,7 @@ export function Motion() {
     const desktop = matchMedia(
       "(min-width:901px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
     );
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let cleanup = () => {},
       version = 0;
     function sync() {
@@ -294,37 +295,19 @@ export function Motion() {
         import("./motion").then(({ start }) => {
           if (n === version) cleanup = start();
         });
-      } else if (
-        !location.hash &&
-        scrollY === 0 &&
-        !matchMedia("(prefers-reduced-motion:reduce)").matches
-      ) {
-        try {
-          if (sessionStorage.getItem("aarogya-intro")) return;
-          sessionStorage.setItem("aarogya-intro", "1");
-        } catch {}
-        document
-          .querySelectorAll(".hero h1 span,.still>img,header .brand img")
-          .forEach((el, i) =>
-            el.animate(
-              [
-                { clipPath: "inset(0 0 100% 0)", translate: "0 8px" },
-                { clipPath: "inset(0)", translate: "0 0" },
-              ],
-              {
-                duration: 580,
-                delay: i * 62,
-                easing: "cubic-bezier(.2,.8,.2,1)",
-              },
-            ),
-          );
+      } else if (!reduced.matches) {
+        import("./mobileMotion").then(({ start }) => {
+          if (n === version) cleanup = start();
+        });
       }
     }
     sync();
+    reduced.addEventListener("change", sync);
     desktop.addEventListener("change", sync);
     return () => {
       version++;
       cleanup();
+      reduced.removeEventListener("change", sync);
       desktop.removeEventListener("change", sync);
       window.removeEventListener("scroll", scroll);
     };

@@ -133,7 +133,7 @@ export function start() {
       const panel = target.closest("article");
       if (!panel || !target.matches(":focus-visible")) return;
       const trigger = slide.scrollTrigger!;
-      track.parentElement!.scrollLeft = 0;
+      track.closest("#categories")!.scrollLeft = 0;
       lenis.scrollTo(
         trigger.start +
           ((trigger.end - trigger.start) * panels.indexOf(panel)) /
