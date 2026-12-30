@@ -423,7 +423,26 @@ body:has(dialog[open], nav.opened) {
 }
 [data-slides] .track {
   display: flex;
-  transform: translate3d(var(--slide, 0%), 0, 0);
+}
+.categoryRail {
+  display: none;
+}
+[data-slides] .categoryRail {
+  display: block;
+  position: absolute;
+  inset: auto 6% max(78px, 12svh);
+  background: #102d2624;
+  pointer-events: none;
+}
+.categoryRail i {
+  display: block;
+  height: 2px;
+  background: var(--forest);
+}
+@media (max-height: 660px) {
+  [data-slides] .categoryRail {
+    bottom: 66px;
+  }
 }
 [data-slides] .track article {
   height: auto;

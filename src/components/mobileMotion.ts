@@ -22,21 +22,22 @@ export function start() {
         trigger: ".hero",
         start: "top top",
         end: "bottom top",
-        scrub: true,
+        scrub: 0.24,
       },
     });
     gsap.fromTo(
       ".paper",
-      { y: -60, rotation: -10 },
+      { y: -60, xPercent: -5, rotation: -10 },
       {
         y: 58,
+        xPercent: 0,
         rotation: 0,
         ease: "none",
         scrollTrigger: {
           trigger: ".device",
           start: "top 90%",
           end: "top 28%",
-          scrub: true,
+          scrub: 0.18,
         },
       },
     );
@@ -44,19 +45,19 @@ export function start() {
       gsap.utils.toArray<HTMLElement>(selector).forEach((el) => {
         gsap.from(el, {
           y: distance,
-          ease: "power2.out",
+          ease: "power1.out",
           scrollTrigger: {
             trigger: el,
             start: "top 98%",
-            end: "top 68%",
-            scrub: true,
+            end: "top 64%",
+            scrub: 0.16,
           },
         });
       });
     };
     reveal(
       "#prescription h2, #catalogue h2, #about h2, #services h2, #visit h2, main > section.wrap > h2, .closing h2",
-      38,
+      44,
     );
     reveal(
       ".search, .question, #services article p, #visit .actions, .closing .actions, footer > .wrap",
@@ -70,7 +71,7 @@ export function start() {
           trigger: card,
           start: i % 2 ? "top 92%" : "top 98%",
           end: "top 67%",
-          scrub: true,
+          scrub: 0.2,
         },
       });
     });
@@ -92,7 +93,7 @@ export function start() {
               trigger: frame,
               start: "top bottom",
               end: "bottom top",
-              scrub: true,
+              scrub: 0.26,
             },
           },
         );

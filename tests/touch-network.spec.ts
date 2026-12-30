@@ -53,8 +53,9 @@ for (const [width, height] of [
     await swipe(-165);
     await expect(count).toHaveCount(1);
     for (let step = 2; step <= 5; step++) {
-      for (let n = 0; n < 5 && (await count.count()) < step; n++)
-        await swipe(115);
+      // Keep the final gesture shorter than the distance from reveal to unpin.
+      for (let n = 0; n < 8 && (await count.count()) < step; n++)
+        await swipe(step === 5 ? 76 : 115);
       await expect(count).toHaveCount(step);
       expect(
         Math.abs((await page.locator(".carePin").boundingBox())!.y),

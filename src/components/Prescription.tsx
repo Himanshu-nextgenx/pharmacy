@@ -7,7 +7,7 @@ import { useRef } from "react";
 import { MagneticButton } from "./Interactions";
 import { CircleCheck, Upload, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import type { Locale } from "@/config/pharmacy";
+import { pharmacy, type Locale } from "@/config/pharmacy";
 const subscribe = () => () => {};
 export default function Prescription({ l }: { l: Locale }) {
   const t = (a: string, b: string) => (l === "en" ? a : b);
@@ -164,7 +164,7 @@ export default function Prescription({ l }: { l: Locale }) {
                   <input
                     type="tel"
                     {...register("phone")}
-                    placeholder="9876543210"
+                    placeholder={pharmacy.phone}
                     autoComplete="off"
                   />
                   {errors.phone?.message}

@@ -16,6 +16,7 @@ const categories = [
   words("Wellness", "वेलनेस"),
   words("First Aid", "प्राथमिक उपचार"),
 ].map((name, id) => ({ name, id, image: "/images/products" + id + ".webp" }));
+const phone = "8000752460";
 export const pharmacy = {
   defaultLocale: "en" as Locale,
   demo: true,
@@ -45,7 +46,8 @@ export const pharmacy = {
   location: words("Lucknow, Uttar Pradesh", "लखनऊ, उत्तर प्रदेश"),
   address: words("", ""),
   hours: words("", ""),
-  phone: "9876543210",
+  phone,
+  phoneHref: "tel:+91" + phone,
   whatsapp: "",
   mapsUrl: "",
   mapEmbed: "",

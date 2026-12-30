@@ -178,11 +178,11 @@ export function Contact({
   const ref = useRef<HTMLDialogElement>(null);
   const link =
     kind === "phone"
-      ? p.phone && "tel:" + p.phone
+      ? p.phoneHref
       : kind === "map"
         ? p.mapsUrl
         : p.whatsapp && "https://wa.me/" + p.whatsapp.replace(/\D/g, "");
-  return link && !p.demo ? (
+  return link && (kind === "phone" || !p.demo) ? (
     <a className="line" href={link}>
       {children} <ArrowUpRight />
     </a>
@@ -204,8 +204,8 @@ export function Contact({
         </strong>
         <p>
           {l === "en"
-            ? "Store contact and directions are unavailable for this fictional location."
-            : "यह काल्पनिक स्टोर है। संपर्क और दिशा की सुविधा उपलब्ध नहीं है।"}
+            ? "WhatsApp and directions are unavailable in this demo."
+            : "इस डेमो में WhatsApp और दिशा की सुविधा उपलब्ध नहीं है।"}
         </p>
       </dialog>
     </>
@@ -248,12 +248,20 @@ export function Motion() {
     );
     let y = scrollY;
     let current = "";
+    let frame = 0;
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(scroll);
+    }
     function scroll() {
-      header.classList.toggle("solid", scrollY > 40);
-      header.classList.toggle("past", scrollY > innerHeight * 0.75);
+      frame = 0;
+      const top = scrollY;
+      const height = innerHeight;
+      const range = Math.max(1, document.documentElement.scrollHeight - height);
       const section = sections.find(
         (el) => el.getBoundingClientRect().bottom > 100,
       );
+      header.classList.toggle("solid", top > 40);
+      header.classList.toggle("past", top > height * 0.75);
       if (section) {
         header.classList.toggle(
           "pale",
@@ -268,18 +276,14 @@ export function Motion() {
           }
         }
       }
-      if (Math.abs(scrollY - y) > 5) {
-        header.classList.toggle("away", scrollY > y && scrollY > 170);
-        y = scrollY;
+      if (Math.abs(top - y) > 5) {
+        header.classList.toggle("away", top > y && top > 170);
+        y = top;
       }
-      progress.style.transform =
-        "scaleX(" +
-        scrollY /
-          Math.max(1, document.documentElement.scrollHeight - innerHeight) +
-        ")";
+      progress.style.transform = `scaleX(${Math.min(1, Math.max(0, top / range))})`;
     }
     scroll();
-    window.addEventListener("scroll", scroll, { passive: true });
+    window.addEventListener("scroll", schedule, { passive: true });
 
     const desktop = matchMedia(
       "(min-width:901px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
@@ -309,7 +313,8 @@ export function Motion() {
       cleanup();
       reduced.removeEventListener("change", sync);
       desktop.removeEventListener("change", sync);
-      window.removeEventListener("scroll", scroll);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
     };
   }, []);
   return (

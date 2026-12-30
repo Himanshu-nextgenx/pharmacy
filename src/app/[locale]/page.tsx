@@ -261,13 +261,10 @@ export default async function Home({ params }: { params: Params }) {
               </h2>
               <h3>{p.location[l]}</h3>
               <p>
-                {[p.address[l], p.hours[l], p.phone]
-                  .filter(Boolean)
-                  .join(" · ") ||
-                  t(
-                    "This is a demo location. Explore the catalogue or try a sample enquiry before planning a visit to a real pharmacy.",
-                    "यह एक नमूना स्टोर है। सूची देखें या नमूना पूछताछ आज़माएँ।",
-                  )}
+                {[p.address[l], p.hours[l]].filter(Boolean).map((detail) => (
+                  <span key={detail}>{detail} · </span>
+                ))}
+                <a href={p.phoneHref}>{p.phone}</a>
               </p>
               <div className="actions">
                 <Contact l={l} kind="phone">

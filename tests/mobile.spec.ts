@@ -39,10 +39,21 @@ test("mobile contact, navigation, category and PDF", async ({ page }) => {
   await page.locator(".menu").tap();
   await page.locator("nav a").last().tap();
   await expect(page.locator("#visit h2")).toBeInViewport();
-  await page.locator(".dock button").first().tap();
+  const call = page.locator('.dock a[href^="tel:"]');
+  await expect(call).toHaveAttribute("href", "tel:+918000752460");
+  await expect(page.locator('#visit a[href="tel:+918000752460"]')).toHaveCount(
+    2,
+  );
+  // Verify the tap without launching an external dialer during tests.
+  await call.evaluate((el) =>
+    el.addEventListener("click", (e) => e.preventDefault(), { once: true }),
+  );
+  await call.tap();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.locator(".dock > button").tap();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.getByRole("dialog").getByRole("button").tap();
-  await page.locator(".dock a").tap();
+  await page.locator('.dock a[href="#prescription"]').tap();
   await expect(page.locator("form")).toBeInViewport();
   const input = page.locator("[type=file]");
   await input.setInputFiles({
@@ -62,7 +73,7 @@ test("mobile contact, navigation, category and PDF", async ({ page }) => {
   await expect(page.locator("form a")).toHaveCount(0);
   await expect(page.locator("[name=phone]")).toHaveAttribute(
     "placeholder",
-    "9876543210",
+    "8000752460",
   );
   await page.locator("#categories").evaluate((host) =>
     window.scrollBy({
@@ -88,15 +99,15 @@ test("vertical touch scroll moves pharmacy panels in both directions", async ({
   await expect(host).toBeAttached();
   await host.evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
   const session = await page.context().newCDPSession(page);
-  async function swipe(up: boolean) {
+  async function swipe(up: boolean, moves = 20) {
     const point = (i: number) => [
-      { x: 175, y: up ? 650 - i * 23 : 190 + i * 23 },
+      { x: 175, y: up ? 650 - (i * 460) / moves : 190 + (i * 460) / moves },
     ];
     await session.send("Input.dispatchTouchEvent", {
       type: "touchStart",
       touchPoints: point(0),
     });
-    for (let i = 1; i <= 20; i++) {
+    for (let i = 1; i <= moves; i++) {
       await session.send("Input.dispatchTouchEvent", {
         type: "touchMove",
         touchPoints: point(i),
@@ -116,6 +127,10 @@ test("vertical touch scroll moves pharmacy panels in both directions", async ({
   await page.screenshot({ path: "preview/mobile-categories.png" });
   await swipe(false);
   await expect(panels.first()).toBeInViewport({ ratio: 0.99 });
+  await swipe(true, 5);
+  await expect(panels.nth(1)).toBeInViewport({ ratio: 0.99 });
+  await expect(page.locator(".categoryRail")).toBeInViewport();
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator(".categoryRail")).toBeHidden();
   await expect(page.locator(".track")).toHaveCSS("display", "block");
 });

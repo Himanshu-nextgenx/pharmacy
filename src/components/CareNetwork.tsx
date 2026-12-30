@@ -109,20 +109,27 @@ export function CareNetwork({ l }: { l: Locale }) {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     const phone = matchMedia("(max-width: 1000px), (pointer:coarse)");
     const lengths: number[] = [];
+    const paintedSteps: number[] = [];
+    let lastProgress = -1;
     const clamp = (value: number) => Math.max(0, Math.min(1, value));
     function paintTouch(progress: number) {
+      if (progress === lastProgress) return;
+      lastProgress = progress;
       fill.style.transform = `scaleX(${progress})`;
       traces.forEach((path, i) => {
         const step = clamp(progress * 4 - i);
+        if (paintedSteps[i] === step) return;
+        paintedSteps[i] = step;
         const drawn = clamp(step / 0.65);
-        const reveal = clamp((step - 0.65) / 0.18);
+        const arrival = clamp((step - 0.65) / 0.22);
+        const reveal = 1 - (1 - arrival) ** 3;
         const pulse = clamp((step - 0.65) / 0.35);
         const length = lengths[i];
         const card = cards[i + 1];
         path.style.strokeDashoffset = String(length * (1 - drawn));
-        card.style.opacity = String(1 - (1 - reveal) ** 2);
+        card.style.opacity = String(reveal);
         card.style.visibility = reveal > 0 ? "visible" : "hidden";
-        card.style.transform = "translateY(" + (1 - reveal) * 8 + "px)";
+        card.style.transform = `translate3d(0,${(1 - reveal) * 9}px,0) scale(${0.97 + reveal * 0.03})`;
         card.style.borderColor =
           pulse > 0 && pulse < 1
             ? `rgba(20, 132, 91, ${0.2 + 0.6 * Math.sin(Math.PI * pulse)})`
@@ -150,6 +157,8 @@ export function CareNetwork({ l }: { l: Locale }) {
       if (!frame) frame = requestAnimationFrame(update);
     };
     const measure = () => {
+      paintedSteps.length = 0;
+      lastProgress = -1;
       const mobile =
         getComputedStyle(board).getPropertyValue("--fold").trim() === "1";
       traces.forEach((path, i) => {
