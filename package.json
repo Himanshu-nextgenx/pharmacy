@@ -1,0 +1,50 @@
+{
+  "name": "aarogya-pharmacy",
+  "private": true,
+  "packageManager": "pnpm@10.34.10",
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
+    "@fontsource-variable/geist": "^6.0.1",
+    "@fontsource-variable/geist-mono": "^6.0.1",
+    "@fontsource-variable/manrope": "latest",
+    "@fontsource-variable/newsreader": "latest",
+    "@fontsource-variable/noto-sans-devanagari": "latest",
+    "@fontsource-variable/noto-serif-devanagari": "latest",
+    "@fontsource/instrument-serif": "^6.0.0",
+    "@hookform/resolvers": "latest",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "gsap": "latest",
+    "lenis": "latest",
+    "lucide-react": "latest",
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "react-hook-form": "latest",
+    "sharp": "latest",
+    "three": "^0.188.0",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "latest",
+    "@tailwindcss/postcss": "4",
+    "@types/node": "24",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@types/three": "^0.188.0",
+    "eslint": "9",
+    "eslint-config-next": "latest",
+    "lighthouse": "^13.9.1",
+    "prettier": "^3.10.3",
+    "tailwindcss": "4",
+    "typescript": "5.9"
+  }
+}
