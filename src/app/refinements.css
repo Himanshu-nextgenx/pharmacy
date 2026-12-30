@@ -895,10 +895,15 @@ header .btn {
     height: var(--travel);
   }
 }
+.careProgress {
+  display: none;
+}
 @media (max-width: 1000px), (pointer: coarse) {
   #story {
-    --travel: clamp(780px, 112vh, 1160px);
-    --travel: clamp(780px, 112svh, 1160px);
+    --travel: clamp(960px, 160vh, 1800px);
+    --travel: clamp(960px, 160svh, 1800px);
+    /* The pinned panel already leaves room for the site header. */
+    scroll-margin-top: -86px;
   }
   .circuit .trace {
     stroke-width: 2.25;
@@ -908,6 +913,30 @@ header .btn {
   }
 }
 @media (max-width: 700px) {
+  .careTitle {
+    position: relative;
+  }
+  .careProgress {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    display: grid;
+    gap: 5px;
+    width: 76px;
+    color: var(--emerald);
+    font-size: 12px;
+    text-align: right;
+  }
+  .careProgress span {
+    background: #176b5026;
+  }
+  .careProgress i {
+    display: block;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
   .circuit {
     column-gap: clamp(44px, 13vw, 68px);
     row-gap: clamp(34px, 5svh, 52px);
@@ -935,7 +964,35 @@ header .btn {
   }
 }
 @media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  #story:not([data-motion]) .careProgress {
+    display: none;
+  }
   .motionChoice {
     display: flex;
+  }
+}
+@media (max-height: 520px), (max-width: 700px) and (max-height: 790px) {
+  .circuit .node p {
+    display: none;
+  }
+  .circuit .node {
+    margin-block: 0;
+  }
+  .circuit .node:is(.node0, .node2) {
+    margin-bottom: 24px;
+  }
+  .circuit .node:is(.node1, .node3) {
+    margin-top: 24px;
+  }
+}
+@media (max-height: 520px) {
+  .careProgress {
+    display: none;
+  }
+  .carePin {
+    padding-block: 48px 58px;
+  }
+  .circuit {
+    row-gap: 20px;
   }
 }

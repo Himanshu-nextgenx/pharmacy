@@ -39,7 +39,7 @@ for (const [width, height] of [
         .first()
         .evaluate((el) => parseFloat(getComputedStyle(el).strokeDashoffset));
     const halfway = await dash();
-    console.log(width, halfway);
+    await expect(page.locator(".careProgress")).toBeVisible();
     expect(halfway).toBeGreaterThan(0);
     expect(halfway).toBeLessThan(
       await page
@@ -52,6 +52,22 @@ for (const [width, height] of [
     await expect(count).toHaveCount(2);
     await swipe(-165);
     await expect(count).toHaveCount(1);
+    for (let step = 2; step <= 5; step++) {
+      for (let n = 0; n < 5 && (await count.count()) < step; n++)
+        await swipe(115);
+      await expect(count).toHaveCount(step);
+      expect(
+        Math.abs((await page.locator(".carePin").boundingBox())!.y),
+      ).toBeLessThan(2);
+    }
+    await swipe(100);
+    await expect(page.locator(".node4")).toBeInViewport({ ratio: 1 });
+    await page.screenshot({ path: "preview/complete-" + width + ".png" });
+    await swipe(190);
+    expect((await page.locator(".carePin").boundingBox())!.y).toBeLessThan(-10);
+    await page
+      .locator("#story")
+      .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect(count).toHaveCount(5);
     await page.locator(".motionChoice").tap();

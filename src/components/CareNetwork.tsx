@@ -101,6 +101,7 @@ export function CareNetwork({ l }: { l: Locale }) {
       panel = host.querySelector<HTMLElement>(".carePin")!,
       board = host.querySelector<HTMLElement>(".circuit")!;
     const cards = Array.from(board.querySelectorAll<HTMLElement>(".node"));
+    const fill = host.querySelector<HTMLElement>(".careProgress i")!;
     const traces = Array.from(board.querySelectorAll<SVGPathElement>(".trace"));
     const pulses = Array.from(
       board.querySelectorAll<SVGPathElement>(".signal"),
@@ -110,6 +111,7 @@ export function CareNetwork({ l }: { l: Locale }) {
     const lengths: number[] = [];
     const clamp = (value: number) => Math.max(0, Math.min(1, value));
     function paintTouch(progress: number) {
+      fill.style.transform = `scaleX(${progress})`;
       traces.forEach((path, i) => {
         const step = clamp(progress * 4 - i);
         const drawn = clamp(step / 0.65);
@@ -121,6 +123,10 @@ export function CareNetwork({ l }: { l: Locale }) {
         card.style.opacity = String(1 - (1 - reveal) ** 2);
         card.style.visibility = reveal > 0 ? "visible" : "hidden";
         card.style.transform = "translateY(" + (1 - reveal) * 8 + "px)";
+        card.style.borderColor =
+          pulse > 0 && pulse < 1
+            ? `rgba(20, 132, 91, ${0.2 + 0.6 * Math.sin(Math.PI * pulse)})`
+            : "";
         pulses[i].style.strokeDashoffset = String(10 - (length + 10) * pulse);
         pulses[i].style.opacity = String(
           Math.min(1, pulse * 7, (1 - pulse) * 7),
@@ -216,6 +222,7 @@ export function CareNetwork({ l }: { l: Locale }) {
     phone.addListener(setup);
     window.addEventListener("pageshow", measure);
     window.visualViewport?.addEventListener("resize", schedule);
+    window.visualViewport?.addEventListener("scroll", schedule);
     window.addEventListener("scroll", schedule, { passive: true });
     return () => {
       disposed = true;
@@ -225,6 +232,7 @@ export function CareNetwork({ l }: { l: Locale }) {
       phone.removeListener(setup);
       window.removeEventListener("pageshow", measure);
       window.visualViewport?.removeEventListener("resize", schedule);
+      window.visualViewport?.removeEventListener("scroll", schedule);
       cancelAnimationFrame(frame);
       timeline?.revert();
     };
@@ -245,6 +253,12 @@ export function CareNetwork({ l }: { l: Locale }) {
             <a className="line" href="#catalogue">
               {t("Search medicines", "दवाइयाँ खोजें")} <ArrowUpRight />
             </a>
+            <span className="careProgress" aria-hidden="true">
+              {t("Scroll", "स्क्रॉल")} ↓
+              <span>
+                <i />
+              </span>
+            </span>
             <button
               className="motionChoice"
               aria-pressed={optIn}
